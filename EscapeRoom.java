@@ -1,75 +1,200 @@
 /*
 * Problem 1: Escape Room
-* 
+*
 * V1.0
 * 10/10/2019
 * Copyright(c) 2019 PLTW to present. All rights reserved
 */
+
+// DESCRIPTION:
+// Escape room game where the player moves across a board
+// Reads commands and moves the player with if / else if
+// Keeps a score and prints it after every move
+
+
 import java.util.Scanner;
 
-/**
- * Create an escape room game where the player must navigate
- * to the other side of the screen in the fewest steps, while
- * avoiding obstacles and collecting prizes.
- */
-public class EscapeRoom
-{
-  /* TO-DO: Process game commands from user input:
-      right, left, up, down: move player size of move, m, if player try to go off grid or bump into wall, score decreases
-      jump over 1 space: player cannot jump over walls
-      pick up prize: score increases, if there is no prize, penalty
-      help: display all possible commands
-      end: reach the far right wall, score increase, game ends, if game ends without reaching far right wall, penalty
-      replay: shows number of player steps and resets the board, player or another player can play the same board
-        
-      if player land on a trap, spring a trap to increase score: the program must first check if there is a trap, if none exists, penalty
-      Note that you must adjust the score with any method that returns a score
-      Optional: create a custom image for player - use the file player.png on disk
-    */
+public class EscapeRoom {
 
-  public static void main(String[] args) 
-  {      
-    // welcome message
-    System.out.println("Welcome to EscapeRoom!");
-    System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
-    System.out.println("pick up all the prizes.\n");
-    
-    GameGUI game = new GameGUI();
-    game.createBoard();
+    public static void main(String[] args) {
 
-    // size of move
-    int m = 60; 
-    // individual player moves
-    int px = 0;
-    int py = 0; 
-    
-    int score = 0;
+        // welcome message
+        System.out.println("Welcome to EscapeRoom!");
+        System.out.println("Get to the other side of the room, avoiding walls and invisible traps,");
+        System.out.println("pick up all the prizes.\n");
 
-    Scanner in = new Scanner(System.in);
-    String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
-    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
-    "pickup", "p", "quit", "q", "replay", "help", "?"};
-  
-    // set up game
-    boolean play = true;
-    while (play)
-    {
+        // make the board
+        GameGUI game = new GameGUI();
+        game.createBoard();
 
-      // get user command and validate
-      System.out.print("Enter command:");
-      String input = UserInput.getValidInput(validCommands);
+        // one move
+        int m = 60;
+        // score
+        int score = 0;
 
-	    /* process user commands*/
-    
-      /* uncomment when user quits */
-      // play = false;
+        // valid commands
+        Scanner in = new Scanner(System.in);
+        String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
+        "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
+        "pickup", "p", "quit", "q", "replay", "help", "?"};
+
+
+        // Command loop
+        boolean play = true;
+        while (play) {
+
+            // get command
+            System.out.print("Enter command: ");
+            String input = UserInput.getValidInput(validCommands);
+
+            // check command
+            if (input.equals("right") || input.equals("r")) {
+                // trap
+                if (game.isTrap(m, 0)) {
+                    score += game.springTrap(m, 0);
+                }
+                // move
+                score += game.movePlayer(m, 0);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("left") || input.equals("l")) {
+                // trap
+                if (game.isTrap(-m, 0)) {
+                    score += game.springTrap(-m, 0);
+                }
+                // move
+                score += game.movePlayer(-m, 0);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("up") || input.equals("u")) {
+                // trap
+                if (game.isTrap(0, -m)) {
+                    score += game.springTrap(0, -m);
+                }
+                // move
+                score += game.movePlayer(0, -m);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("down") || input.equals("d")) {
+                // trap
+                if (game.isTrap(0, m)) {
+                    score += game.springTrap(0, m);
+                }
+                // move
+                score += game.movePlayer(0, m);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+
+
+            // Jump
+            // jump is 2 moves
+            } else if (input.equals("jump") || input.equals("jr")) {
+                // trap
+                if (game.isTrap(2 * m, 0)) {
+                    score += game.springTrap(2 * m, 0);
+                }
+                // move
+                score += game.movePlayer(2 * m, 0);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("jumpleft") || input.equals("jl")) {
+                // trap
+                if (game.isTrap(-2 * m, 0)) {
+                    score += game.springTrap(-2 * m, 0);
+                }
+                // move
+                score += game.movePlayer(-2 * m, 0);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("jumpup") || input.equals("ju")) {
+                // trap
+                if (game.isTrap(0, -2 * m)) {
+                    score += game.springTrap(0, -2 * m);
+                }
+                // move
+                score += game.movePlayer(0, -2 * m);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+            } else if (input.equals("jumpdown") || input.equals("jd")) {
+                // trap
+                if (game.isTrap(0, 2 * m)) {
+                    score += game.springTrap(0, 2 * m);
+                }
+                // move
+                score += game.movePlayer(0, 2 * m);
+                // +1 point
+                score++;
+                // show score
+                System.out.print("Score: ");
+                System.out.println(score);
+
+
+            // Pickup
+            // prize
+            } else if (input.equals("pickup") || input.equals("p")) {
+                score += game.pickupPrize();
+
+
+            // Help
+            // list commands
+            } else if (input.equals("help") || input.equals("?")) {
+                System.out.println("Commands: right(r) left(l) up(u) down(d)");
+                System.out.println("jump(jr) jumpleft(jl) jumpup(ju) jumpdown(jd)");
+                System.out.println("pickup(p) replay quit(q) help(?)");
+
+
+            // Replay
+            // show steps, reset board
+            } else if (input.equals("replay")) {
+                System.out.print("Steps: ");
+                System.out.println(game.getSteps());
+                score += game.replay();
+                System.out.print("Score: ");
+                System.out.println(score);
+
+
+            // Quit
+            // stop loop
+            } else if (input.equals("quit") || input.equals("q")) {
+                play = false;
+
+
+            // Invalid input
+            // bad command
+            } else {
+                score -= 1;
+            }
+        }
+
+
+        // end game
+        score += game.endGame();
+
+        // final print
+        System.out.print("\nFinal score: ");
+        System.out.println(score);
+        System.out.print("Steps: ");
+        System.out.println(game.getSteps());
     }
-
-    score += game.endGame();
-
-    System.out.println("score=" + score);
-    System.out.println("steps=" + game.getSteps());
-  }
 }
-
-        
